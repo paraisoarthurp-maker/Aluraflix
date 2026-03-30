@@ -1,0 +1,229 @@
+/* ============================================
+   RESET E VARIÁVEIS GLOBAIS
+   ============================================ */
+* {
+    margin: 0; /* remove margens padrão do browser */
+    padding: 0; /* remove espaçamento interno padrão */
+    box-sizing: border-box; /* inclui bordas e padding no tamanho do elemento */
+}
+
+:root {
+    --bg: #141414;
+    --bg-alt: #1a1a1a;
+    --text: #ffffff;
+    --muted: #808080;
+    --accent: #E50914;
+    --header-footer-bg: rgba(0, 0, 0, 0.8);
+    --footer-border: var(--accent);
+    --transition: 0.3s ease-in-out;
+}
+
+[data-theme="light"] {
+    --bg: #f5f5f5;
+    --bg-alt: #ffffff;
+    --text: #141414;
+    --muted: #4f4f4f;
+    --accent: #E50914;
+    --header-footer-bg: rgba(255, 255, 255, 0.9);
+    --footer-border: #d1d1d1;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* tipografia neutra e legível */
+    background: linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 100%);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+header {
+    background: var(--header-footer-bg);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem 2rem;
+    border-bottom: 2px solid var(--accent);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header button {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--text);
+    border-radius: 8px;
+    padding: 0.5rem 0.9rem;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+header button:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+
+header h1 {
+    font-size: 2rem; /* tamanho grande para destaque */
+    font-weight: 800; /* negrito pronunciado */
+    color: var(--accent); /* texto vermelho Netflix sempre */
+    letter-spacing: 2px; /* espaço entre letras para estilo */
+    text-transform: uppercase; /* maiúsculas */
+    text-shadow: 0 4px 8px rgba(229, 9, 20, 0.3); /* sombra sutil para profundidade */
+}
+
+/* ============================================
+   MAIN CONTENT
+   ============================================ */
+main {
+    padding: 3rem 2rem; /* espaço acima e ao redor do conteúdo */
+    max-width: 1200px; /* largura máxima para leitura confortável */
+    margin: 0 auto; /* centraliza horizontalmente */
+}
+
+/* ============================================
+   SEÇÃO DE PERFIS
+   ============================================ */
+section {
+    display: flex; /* usa flexbox para alinhamento vertical */
+    flex-direction: column; /* layout em coluna */
+    align-items: center; /* centraliza horizontalmente */
+    text-align: center; /* centraliza textos internos */
+}
+
+#profiles-title {
+    font-size: 2.5rem; /* título maior */
+    font-weight: 700; /* negrito */
+    margin-bottom: 2rem; /* espaço abaixo */
+    color: var(--muted); /* cor mais clara */
+    text-transform: uppercase; /* em caixa alta */
+    letter-spacing: 1px; /* pequeno espaço entre letras */
+}
+
+.profiles {
+    display: flex; /* usa flexbox para layout dos perfis */
+    gap: 2rem; /* espaçamento entre os perfis */
+    flex-wrap: wrap; /* permite quebra de linha em telas menores */
+    justify-content: center; /* centraliza os perfis horizontalmente */
+
+}
+
+/* ============================================
+   CARDS DE PERFIL
+   ============================================ */
+.profile {
+    cursor: pointer; /* indica interatividade */
+    transition: transform var(--transition), filter var(--transition); /* transições suaves */
+}
+
+.profile:hover {
+    transform: scale(1.08); /* aumenta levemente ao passar o mouse */
+    filter: drop-shadow(0 8px 24px var(--accent)); /* sombra vermelha no hover */
+}
+
+.profile figure {
+    display: flex; /* usa flexbox para layout interno */
+    flex-direction: column; /* imagem em cima, texto embaixo */
+    align-items: center; /* centraliza conteúdo */
+    gap: 1rem; /* espaçamento entre imagem e legenda */
+}
+
+.profile img {
+    width: 140px; /* largura fixa para consistência */
+    height: 140px; /* altura fixa para consistência */
+    border-radius: 8px; /* cantos arredondados */
+    object-fit: cover; /* preenche caixa mantendo proporções */
+    transition: box-shadow var(--transition), border-color var(--transition); /* animação suave */
+    border: 2px solid transparent; /* borda transparente inicial */
+}
+
+.profile:hover img {
+    border-color: var(--netflix-red); /* borda vermelha no hover */
+    box-shadow: 0 4px 12px rgba(229, 9, 20, 0.4); /* sombra suave no hover */
+}
+
+.profile figcaption {
+    font-size: 1rem; /* tamanho normal de texto */
+    font-weight: 600; /* peso médio */
+    color: var(--muted); /* cor cinza suave */
+    text-transform: capitalize; /* primeira letra maiúscula */
+    letter-spacing: 0.5px; /* espaçamento leve */
+    transition: color var(--transition); /* transição de cor */
+}
+
+.profile:hover figcaption {
+    color: var(--netflix-red); /* texto vermelho no hover */
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+    background: var(--header-footer-bg);
+    border-top: 1px solid var(--footer-border);
+    padding: 2rem;
+    text-align: center;
+    margin-top: 3rem;
+}
+
+footer small {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* ============================================
+   RESPONSIVO
+   ============================================ */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.5rem; /* menor em tablets */
+    }
+
+    #profiles-title {
+        font-size: 1.8rem; /* ajustar título em telas menores */
+        margin-bottom: 1.5rem;
+    }
+
+    .profiles {
+        gap: 1.5rem; /* menor espaçamento */
+        max-width: 100%; /* ocupação total da largura */
+    }
+
+    .profile img {
+        width: 120px;
+        height: 120px; /* imagens menores em telas médias */
+    }
+
+    main {
+        padding: 2rem 1rem; /* menos padding lateral */
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 1rem; /* painel móvel mais compacto */
+    }
+
+    header h1 {
+        font-size: 1.2rem; /* título reduzido para mobile */
+    }
+
+    #profiles-title {
+        font-size: 1.4rem; /* título adaptado para pequena área */
+    }
+
+    .profile img {
+        width: 100px;
+        height: 100px; /* imagens pequenas para celulares */
+    }
+
+    .profile figcaption {
+        font-size: 0.9rem; /* texto menor para espaço limitado */
+    }
+}

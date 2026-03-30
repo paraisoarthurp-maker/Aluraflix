@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix/test</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Netflix</h1>
+        <button id="theme-toggle" aria-label="Alternar tema">🌙 Tema escuro</button>
+    </header>
+
+    <main>
+        <section aria-labelledby="profiles-title">
+            <h2 id="profiles-title">Quem está assistindo?</h2>
+            <div class="profiles" role="list">
+                <a class="profile-link" href="/catalogo/catalogo.html" role="listitem" data-perfil-nome="Tutu" data-perfil-imagem="/Assets/Imagem perfil-1.jpg">
+                    <article class="profile">
+                        <figure>
+                            <img src="/Assets/Imagem perfil-1.jpg" alt="Personagem de animação stop-motion em estilo gótico, usando boné azul, em um cenário azulado com arquitetura distorcida e escadas.">
+                            <figcaption>Tutu</figcaption>
+                        </figure>
+                    </article>
+                </a>
+                <a class="profile-link" href="/catalogo/catalogo.html" role="listitem" data-perfil-nome="Jurandir" data-perfil-imagem="/Assets/Imagem perfil-2.jpg">
+                    <article class="profile">
+                        <figure>
+                            <img src="/Assets/Imagem perfil-2.jpg" alt="Personagem de animação stop-motion em estilo gótico, usando boné vermelho, em um cenário azulado com arquitetura distorcida e escadas.">
+                            <figcaption>Jurandir</figcaption>
+                        </figure>
+                    </article>
+                </a>
+                <a class="profile-link" href="/catalogo/catalogo.html" role="listitem" data-perfil-nome="Clesivaldo" data-perfil-imagem="/Assets/Imagem perfil - 3.jpeg">
+                    <article class="profile">
+                        <figure>
+                            <img src="/Assets/Imagem perfil - 3.jpeg" alt="Personagem de animação stop-motion em estilo gótico, usando boné verde, em um cenário azulado com arquitetura distorcida e escadas.">
+                            <figcaption>Clesivaldo</figcaption>
+                        </figure>
+                    </article>
+                </a>
+                <a class="profile-link" href="/catalogo/catalogo.html" role="listitem" data-perfil-nome="Paulo" data-perfil-imagem="/Assets/Imagem perfil - 4.jpeg">
+                    <article class="profile">
+                        <figure>
+                            <img src="/Assets/Imagem perfil - 4.jpeg" alt="Personagem de animação stop-motion em estilo gótico, usando boné amarelo, em um cenário azulado com arquitetura distorcida e escadas.">
+                            <figcaption>Paulo</figcaption>
+                        </figure>
+                    </article>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <small>&copy; 2026 Netflix</small>
+    </footer>
+    <script src="script.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>
